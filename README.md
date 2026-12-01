@@ -19,5 +19,6 @@ the final two words.
 python3 main.py
 ```
 
-This writes the entry to `output/entry.txt` and verifies it against the bounty gate
-(1–159 characters, single line).
+This writes the entry to `output/entry.txt` (or to `$MAKEFUN_OUTPUT_DIR/entry.txt`
+when that variable is set, as the grader does) and verifies it against the
+bounty gate (1–159 characters, single line).
