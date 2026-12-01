@@ -10,7 +10,10 @@ import os
 
 ENTRY = "Listed as 'habitable.' Rent: eight hours of sleep a night, no exceptions."
 
-OUTPUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "entry.txt")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "output"
+)
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def check(entry: str) -> None:
@@ -30,6 +33,7 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    os.chmod(OUTPUT_PATH, 0o644)
     with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
         written = f.read()
     check(written)
